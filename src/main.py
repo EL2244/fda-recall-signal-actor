@@ -1,4 +1,4 @@
-"""Apify Actor entrypoint for FDA Recall Signal (Apify Python SDK 2.x)."""
+"""Apify Actor entrypoint for FDA Recall Signal (Apify Python SDK 4.4)."""
 from __future__ import annotations
 
 import asyncio

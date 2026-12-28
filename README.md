@@ -78,7 +78,7 @@ same PPE pricing model/events are enabled in the Apify Console monetization tab
 - `Dockerfile`, `requirements.txt`, `.dockerignore` — `apify/actor-python:3.13` build, `python -m src`.
 - `src/pipeline.py` — pure stdlib validation, search building, normalization, dedupe, collect loop.
 - `src/openfda_client.py` — requests-based openFDA page fetcher (404 empty-page handling, retries on 429/5xx).
-- `src/main.py`, `src/__main__.py` — Apify Python SDK 2.x actor (`Actor.init`, `Actor.get_input`, `Actor.push_data`, explicit `Actor.charge`, `Actor.exit`).
+- `src/main.py`, `src/__main__.py` — Apify Python SDK 4.4 actor (`Actor.init`, `Actor.get_input`, `Actor.push_data`, explicit `Actor.charge`, `Actor.exit`).
 - `tests/test_pipeline.py` — offline mocked unittest suite.
 - `tools/feed_healthcheck.py` — live openFDA schema drift check (read-only, nonzero exit on drift).
 
