@@ -1,0 +1,72 @@
+{
+  "title": "FDA Recall Signal input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "description": "openFDA enforcement center to query: food, drug, device, or all (food + drug + device).",
+      "enum": ["all", "food", "drug", "device"],
+      "default": "all",
+      "editor": "select"
+    },
+    "date_from": {
+      "title": "Report date from",
+      "type": "string",
+      "description": "Earliest report_date (YYYY-MM-DD). Defaults to 30 days before date_to (or before today UTC when date_to is omitted).",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "nullable": true,
+      "default": null
+    },
+    "date_to": {
+      "title": "Report date to",
+      "type": "string",
+      "description": "Latest report_date (YYYY-MM-DD). Defaults to today (UTC).",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "nullable": true,
+      "default": null
+    },
+    "classification": {
+      "title": "Classification",
+      "type": "string",
+      "description": "Optional recall classification filter.",
+      "enum": ["Class I", "Class II", "Class III"],
+      "nullable": true,
+      "default": null,
+      "editor": "select"
+    },
+    "state": {
+      "title": "State",
+      "type": "string",
+      "description": "Optional two-letter US state code of the recalling firm (e.g. CA).",
+      "pattern": "^[A-Za-z]{2}$",
+      "nullable": true,
+      "default": null
+    },
+    "firm": {
+      "title": "Firm",
+      "type": "string",
+      "description": "Optional recalling firm name filter (exact phrase match against recalling_firm).",
+      "maxLength": 200,
+      "nullable": true,
+      "default": null
+    },
+    "max_items": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Maximum number of new recall records to push in this run (1-1000). Each pushed record is charged as result-found.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 100
+    },
+    "openfda_api_key": {
+      "title": "openFDA API key (optional)",
+      "type": "string",
+      "description": "Optional openFDA API key for higher rate limits. Never required; if omitted the OPENFDA_API_KEY environment variable is used when set.",
+      "isSecret": true,
+      "nullable": true,
+      "default": null
+    }
+  }
+}

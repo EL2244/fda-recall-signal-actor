@@ -1,0 +1,30 @@
+{
+  "actorSpecification": 1,
+  "name": "fda-recall-signal",
+  "title": "FDA Recall Signal",
+  "description": "Structured, deduplicated recall feed from the official openFDA enforcement endpoints (food, drug, device). Filter by date window, classification, US state and firm; max_items caps delivery. Pay only for new records found.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "pricing": {
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-actor-start": {
+          "eventTitle": "Actor start",
+          "eventDescription": "One-time charge per run that covers actor spin-up and validation. Charged before any fetch so empty result sets never incur per-record fees.",
+          "eventPriceUsd": 0.002
+        },
+        "result-found": {
+          "eventTitle": "Recall record found",
+          "eventDescription": "Charged once per new, normalized, deduplicated recall record pushed to the dataset (idempotency key = source center + recall_number).",
+          "eventPriceUsd": 0.02
+        }
+      }
+    }
+  }
+}
