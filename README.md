@@ -44,8 +44,13 @@ Events are defined in `.actor/actor.json` under `pricing`:
 
 | Event | Price | When |
 | --- | --- | --- |
-| `apify-actor-start` | **$0.002** | Once per run (covers spin-up, validation, first fetch). |
-| `result-found` | **$0.02** | Once per **new** normalized, deduplicated recall record pushed to the dataset. |
+| `apify-actor-start` | **$0.001** | Once per run (covers spin-up, validation, first fetch). |
+| `result-found` | **$0.0015** | Once per **new** normalized, deduplicated recall record pushed to the dataset. |
+
+Comparison (Apify Store, checked 2026-12-28): `zinin/fda-food-recall-monitor`
+charges $0.002 start + $0.0025/record (22 users), `scrapers_lat/openfda-food-recalls-scraper`
+charges $0.008/result (11 users). This Actor is **40% cheaper per record than the
+cheapest of them** and **81% cheaper than the most expensive**, with a smaller start fee.
 
 Why this model:
 
@@ -54,22 +59,22 @@ Why this model:
   filtering, pagination, and a monitored actor that runs on schedule. Users pay
   for records that actually arrive, not for scan time.
 - **Empty or narrow runs are cheap.** A run with zero matching recalls costs only
-  $0.002; filters that match nothing never trigger per-record fees.
+  $0.001; filters that match nothing never trigger per-record fees.
 - **No double billing.** `result-found` charges use
   `idempotency_key = "<center>:<RECALL_NUMBER>"`, so duplicate pages, duplicate
   recall numbers or retried charge calls inside a run bill once per unique record.
-- **Predictable unit economics.** $0.02 per record puts a 100-record default run
-  at $2.002 total (≈ $5.002 at the 250-record level, still capped by `max_items`),
-  which is simple for buyers to budget and comfortably covers compute/egress
-  from the free public upstream.
+- **Predictable unit economics.** $0.0015 per record puts a 100-record default run
+  at $0.151 total (about $0.376 at the 250-record level, still capped by `max_items`):
+  cheaper than the comparable openFDA actors, which bill $0.252 and $0.80 for the
+  same 100 records, and simple for buyers to budget.
 - **Fair use of the upstream.** Without an API key openFDA allows ~240
   requests/min and 1,000 requests/day per IP; pages of 100 and 3 retry attempts
   with backoff stay well inside that. Advanced users can supply their own
   `openfda_api_key` at no extra actor charge.
 
-Note: publishing was intentionally not performed. After publishing, confirm the
-same PPE pricing model/events are enabled in the Apify Console monetization tab
-(actor.json carries the same definitions).
+Note: the same PPE pricing model/events are carried in `.actor/actor.json`; after any
+edit to pricing, confirm the Console monetization tab shows Actor start $0.001 and
+Recall record found $0.0015 (Apify keeps 20%, developer keeps 80%).
 
 ## Files
 

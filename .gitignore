@@ -3,4 +3,16 @@ __pycache__/
 *.pyc
 storage/
 .env
+.env.*
+!.env.example
+*.env
 apify_storage/
+# secrets / tokens must never be committed
+.env.local
+secrets/
+*.token
+*token*.txt
+*secret*.json
+*secret*.txt
+credentials*.json
+.apify/

@@ -17,12 +17,12 @@
         "apify-actor-start": {
           "eventTitle": "Actor start",
           "eventDescription": "One-time charge per run that covers actor spin-up and validation. Charged before any fetch so empty result sets never incur per-record fees.",
-          "eventPriceUsd": 0.002
+          "eventPriceUsd": 0.001
         },
         "result-found": {
           "eventTitle": "Recall record found",
           "eventDescription": "Charged once per new, normalized, deduplicated recall record pushed to the dataset (idempotency key = source center + recall_number).",
-          "eventPriceUsd": 0.02
+          "eventPriceUsd": 0.0015
         }
       }
     }
